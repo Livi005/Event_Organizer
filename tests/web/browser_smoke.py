@@ -15,8 +15,8 @@ def main():
    browser=p.chromium.launch(**opts);ctx=browser.new_context(viewport={"width":1280,"height":900},accept_downloads=True)
    page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)));page.goto(f"http://127.0.0.1:{server.server_port}")
    page.locator("#source-status").get_by_text("anuncios revisados",exact=False).wait_for()
-   page.locator("select[name=mode]").select_option("demo")
-   page.locator("#cards .card").first.wait_for();assert "140" in page.locator("#resultados").inner_text()
+   # Wait for the new source rather than cards from the preceding real search.\n   page.locator("select[name=mode]").select_option("demo")
+   page.locator("#resultados").get_by_text("140 resultados de ejemplo",exact=False).wait_for();page.locator("#cards .card").first.wait_for()
    page.locator("#cards .heart").first.click();page.get_by_role("button",name="Guardados",exact=True).click();assert page.locator("#favoritos .card").count()==1
    page.get_by_role("button",name="Atrás").click();assert page.locator("#explorar").is_visible()
    page.get_by_role("button",name="Adelante").click();assert page.locator("#guardados").is_visible()
