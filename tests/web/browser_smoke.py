@@ -14,7 +14,7 @@ def main():
    if os.environ.get("CHROMIUM_PATH"):opts["executable_path"]=os.environ["CHROMIUM_PATH"]
    browser=p.chromium.launch(**opts);ctx=browser.new_context(viewport={"width":1280,"height":900},accept_downloads=True)
    page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)));page.goto(f"http://127.0.0.1:{server.server_port}")
-   page.locator("#source-status").get_by_text("Activa Ticketmaster",exact=False).wait_for()
+   page.locator("#source-status").get_by_text("anuncios revisados",exact=False).wait_for()
    page.locator("select[name=mode]").select_option("demo")
    page.locator("#cards .card").first.wait_for();assert "140" in page.locator("#resultados").inner_text()
    page.locator("#cards .heart").first.click();page.get_by_role("button",name="Guardados",exact=True).click();assert page.locator("#favoritos .card").count()==1

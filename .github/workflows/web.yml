@@ -16,6 +16,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/web/open_events.test.cjs
       - run: pip install -r requirements-web.txt playwright
       - run: python -m unittest discover -s tests/web -v
       - run: python -m playwright install --with-deps chromium

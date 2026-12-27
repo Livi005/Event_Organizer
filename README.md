@@ -218,3 +218,11 @@ Python 3.11, Flask, Streamlit, SentenceTransformers, FAISS, NetworkX, Gemini.
 Facultad de Matematica y Computacion, Universidad de La Habana, Cuba.
 
 Licencia: MIT
+
+### Eventos reales (sin clave en Madrid y catálogo revisado en La Habana)
+
+- Madrid: agenda municipal de los próximos 100 días, CSV oficial [CC BY 4.0](https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100). El navegador consulta el fichero por HTTPS sin enviar GPS, ciudad ni términos. Se incluyen sesiones individuales con fecha y hora publicadas; los finales sin duración son estimados. Las actividades recurrentes o sin hora se omiten por ahora.
+- La Habana: `src/eventide/web/static/cuba-announcements.json` reúne datos factuales de anuncios consultados el 27/12/2026, con enlaces, sede y horario cuando existe. No es una conexión en vivo; requiere revisión editorial periódica. Los eventos pasados se ocultan, y los anuncios sin hora solo se guardan como favoritos. No se inventan coordenadas.
+- Otras ciudades: el backend conserva Ticketmaster (`TICKETMASTER_API_KEY` solo en el servidor). La versión estática no usa esa clave y muestra la falta de cobertura. Nunca se sustituyen resultados reales con ficción.
+- GPS filtra por distancia recta solo si hay coordenadas publicadas; sin coordenadas, buscar por ciudad.
+- Prueba del adaptador: `node --test tests/web/open_events.test.cjs`.
