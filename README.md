@@ -1,3 +1,48 @@
+# Horologium by Livi — edición web 1.0
+
+Descubre actividades reales (si el proveedor está configurado), reúne tus favoritos y organiza tu propio calendario. El nombre es provisional y está inspirado en la constelación austral del reloj.
+
+## Inicio en Windows
+
+Ejecuta `iniciar_web.bat` (necesita Python 3.11 o 3.12 **en el servidor**, no en los teléfonos). Abre http://127.0.0.1:8501. El servidor también puede desplegarse con Docker.
+
+```bash
+docker build -t horologium .
+docker run --rm -p 127.0.0.1:8501:8501 horologium
+```
+
+## Eventos reales
+
+- El modo real está seleccionado al iniciar; consulta Ticketmaster Discovery API. Obtén una clave en https://developer.ticketmaster.com/ y configura la variable de entorno **TICKETMASTER_API_KEY** exclusivamente en el servidor. Nunca incluyas la clave en GitHub o JavaScript.
+- Windows PowerShell: `$env:TICKETMASTER_API_KEY = "TU_CLAVE"`, luego `.\iniciar_web.bat`.
+- Docker: añade `--env TICKETMASTER_API_KEY` tras exportarla en el entorno anfitrión.
+- El usuario puede introducir cualquier ciudad y código de país o conceder GPS (HTTPS o localhost). El proveedor recibe coordenadas aproximadas a dos decimales, sin historial de ubicación en la app; el navegador usa las coordenadas exactas temporalmente para estimar distancia en línea recta.
+- Barrio se filtra por coincidencia textual del nombre/dirección del recinto. La cobertura depende del proveedor; puede ser limitada en Cuba y otros lugares. No se garantiza exhaustividad. Se muestran enlaces al anuncio original y se marcan los finales estimados.
+- No hay clave, no hay resultados ficticios en modo real. Existe una búsqueda externa en Google como alternativa y modo de demostración explícito (840 eventos ficticios). El proveedor tiene caché temporal (10 minutos), con estado visible.
+
+## Calendario y funcionamiento offline
+
+- Navegación interna, calendario mensual, favoritos, eventos propios, recordatorios configurables, modo oscuro y PC/tablet/móvil.
+- Intereses y favoritos ordenan recomendaciones de forma heurística local; sin IA generativa ni embeddings en esta edición. El Simulated Annealing académico se utiliza en el modo demo en línea. En modo real u offline la sugerencia usa una heurística voraz; respeta solapes y deja 30 minutos, no estima trayectos reales.
+- PWA instalable tras publicar por HTTPS. Caché local del shell y hasta ocho búsquedas sin GPS. Los guardados y agenda funcionan offline después de la primera carga. No hay sincronización multiusuario ni cuentas.
+- Notificaciones mientras la aplicación se ejecuta; no hay garantía con la app cerrada o suspendida. Exporta .ics con VALARM al calendario del teléfono para recordatorios nativos. No reserva ni vende entradas.
+- Copia y recuperación JSON, almacenamiento local. No se guardan claves ni ubicación GPS en el navegador.
+
+## Pruebas y despliegue
+
+```bash
+pip install -r requirements-web.txt playwright
+PYTHONPATH=src python -m unittest discover -s tests/web -v
+python -m playwright install chromium
+PYTHONPATH=src python tests/web/browser_smoke.py
+```
+El Dockerfile usa Waitress sin dependencias pesadas de IA. Configura HTTPS en tu hosting. Incluye render.yaml como plantilla opcional de despliegue; revisa el plan gratuito y límites de Render antes de activarlo. La clave real y la publicación siguen pendientes. El proyecto académico Eventide se conserva con sus autores originales; esta edición web es una evolución personal de Olivia Ibañez Mustelier.
+
+---
+
+## Proyecto académico Eventide (documentación histórica)
+
+
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="80" viewBox="0 0 420 80">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
@@ -59,8 +104,8 @@ Y que te responda con un plan concreto:
 
 ### 1. Clona el proyecto
 
-    git clone https://github.com/usuario/eventide.git
-    cd eventide
+    git clone https://github.com/Livi005/Event_Organizer.git
+    cd Event_Organizer
 
 ### 2. Instala dependencias
 
@@ -114,7 +159,7 @@ Escribe lo que te apetece, elige filtros, y deja que Eventide haga el resto.
 
 ---
 
-## Resultados experimentales
+## Resultados experimentales (históricos, sistema académico)
 
 - Modelo de embeddings elegido: NDCG@10 = 0.81 (mejor de 3 modelos evaluados).
 - Algoritmo de optimizacion: Simulated Annealing gana a Hill Climbing y Random (p<0.001).

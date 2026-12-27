@@ -299,8 +299,9 @@ def generar_solucion_inicial(
         - "random": baraja el pool y añade aleatoriamente.
     """
     validos = [e for e in pool if _parse_start(e) is not None]
-    if len(validos) < n:
-        return validos[:]
+    if not validos or n <= 0:
+        return []
+    n = min(n, len(validos))
 
     if estrategia == "greedy":
         ordenados = sorted(

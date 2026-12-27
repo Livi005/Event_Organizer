@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: horologium-livi
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/demo/health
+    envVars:
+      - key: TICKETMASTER_API_KEY
+        sync: false
