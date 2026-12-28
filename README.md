@@ -1,3 +1,11 @@
+# Eventide · Proyecto académico
+
+An academic event-organization project exploring information retrieval, AI and simulation to assist with the organization of events.
+
+![Categoría](https://img.shields.io/badge/categoría-IA%20%C2%B7%20SRI%20%C2%B7%20Simulaci%C3%B3n-5B4BFF?style=flat-square) ![Tecnología](https://img.shields.io/badge/tecnología-Python-5B4BFF?style=flat-square)
+
+---
+
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="80" viewBox="0 0 420 80">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
